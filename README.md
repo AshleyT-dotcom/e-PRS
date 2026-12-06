@@ -3,7 +3,7 @@
 Frontend application for the Office of Human Resource Management (OHRM) at MSU Naawan.
 
 ## Deployment
-- Live site: https://e-prs.vercel.app
+- Live site: https://e-prs-ruby.vercel.app
 - Hosted on Vercel. Every merge to `main` deploys automatically.
 - CI: GitHub Actions installs, lints, and builds the project on every push and pull request.
 
