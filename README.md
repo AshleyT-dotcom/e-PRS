@@ -1,16 +1,20 @@
-# React + Vite
+# e-PRS (Employee Performance Reward System)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Frontend application for the Office of Human Resource Management (OHRM) at MSU Naawan.
 
-Currently, two official plugins are available:
+## Deployment
+- Live site: https://e-prs.vercel.app
+- Hosted on Vercel. Every merge to `main` deploys automatically.
+- CI: GitHub Actions installs, lints, and builds the project on every push and pull request.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Run locally
+1. Install Node.js 22.
+2. Run: npm ci
+3. Run: npm run dev
+4. Open the local link shown in the terminal.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Run with Docker
+1. Install Docker Desktop and make sure it is running.
+2. Run: docker compose up --build -d
+3. Open: http://localhost:8080
+4. Stop: docker compose down
