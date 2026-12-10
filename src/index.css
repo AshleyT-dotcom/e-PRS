@@ -539,3 +539,17 @@ body {
   font-weight: 400;
   color: #666;
 }
+
+/* ---------- PROFILE EMAIL (display text) ---------- */
+.field-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #0f2e6e;
+  margin-bottom: 6px;
+}
+.field-static {
+  font-size: 14px;
+  color: #1a1a1a;
+  word-break: break-all;
+  padding: 2px 0 4px;
+}
