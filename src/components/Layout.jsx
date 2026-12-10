@@ -1,0 +1,124 @@
+import { useState } from "react";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import Avatar from "./Avatar.jsx";
+
+const menus = {
+  ohrm: [
+    { label: "Dashboard", path: "/dashboard" },
+    { label: "Application", path: "/application" },
+    { label: "With Requirements", path: "/with-requirements" },
+    { label: "Without Requirements", path: "/without-requirements" },
+    { label: "Ranking", path: "/ranking" },
+    { label: "Archive", path: "/archive" },
+    { label: "AI Assistant", path: "/ai-assistant" },
+    { label: "Profile", path: "/profile" },
+  ],
+  committee: [
+    { label: "Dashboard", path: "/committee/dashboard" },
+    { label: "For Evaluation", path: "/committee/for-evaluation" },
+    { label: "Ranking", path: "/committee/ranking" },
+    { label: "AI Assistant", path: "/committee/ai-assistant" },
+    { label: "Profile", path: "/committee/profile" },
+  ],
+};
+
+// Sample data muna. Galing sa login at backend ang totoong data mamaya.
+const sampleUsers = {
+  ohrm: {
+    name: "John E. Leroto",
+    email: "john.leroto@msunaawan.edu.ph",
+    position: "Instructor I",
+    unit: "College of Business and IT",
+  },
+  committee: {
+    name: "Maria C. Dela Cruz",
+    email: "maria.delacruz@msunaawan.edu.ph",
+    position: "Professor I",
+    unit: "PRAISE Committee",
+  },
+};
+
+export default function Layout({ role = "ohrm" }) {
+  const menu = menus[role];
+  const [showLogout, setShowLogout] = useState(false);
+  const [user, setUser] = useState(sampleUsers[role]);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const current = menu.find((item) => item.path === location.pathname);
+  const title = current ? current.label : "e-PRS";
+
+  function handleLogout() {
+    setShowLogout(false);
+    navigate("/");
+  }
+
+  return (
+    <div className="app">
+      <aside className="sidebar">
+        <div className="sidebar-brand">
+          <img
+            src="/logo.png"
+            alt="MSU logo"
+            onError={(e) => (e.currentTarget.style.display = "none")}
+          />
+          <span>e-PRS</span>
+        </div>
+
+        <nav className="nav">
+          {menu.map((item) => (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              className={({ isActive }) =>
+                isActive ? "nav-btn active" : "nav-btn"
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+          <button className="nav-btn" onClick={() => setShowLogout(true)}>
+            Logout
+          </button>
+        </nav>
+      </aside>
+
+      <div className="main">
+        <header className="topbar">
+          <span>{title}</span>
+          <div className="topbar-user">
+            <span>{user.name}</span>
+            <Avatar name={user.name} size="sm" />
+          </div>
+        </header>
+        <main className="content">
+          <Outlet context={{ user, setUser }} />
+        </main>
+      </div>
+
+      {showLogout && (
+        <div className="overlay">
+          <div className="modal">
+            <h3>Log out of e-PRS?</h3>
+            <p>
+              You will need to log in again to use the system.
+              <br />
+              Please save your work before you log out.
+            </p>
+            <div className="modal-actions">
+              <button
+                className="btn-outline"
+                onClick={() => setShowLogout(false)}
+              >
+                Cancel
+              </button>
+              <button className="btn-gold" onClick={handleLogout}>
+                Log out
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
