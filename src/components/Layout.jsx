@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import Avatar from "./Avatar.jsx";
+import NotificationBell from "./NotificationBell.jsx";
 
 const menus = {
   ohrm: [
@@ -63,6 +64,9 @@ export default function Layout({ role = "ohrm" }) {
   const title = current ? current.label : "e-PRS";
   const onApplicantHome = isApplicant && location.pathname === "/applicant/dashboard";
   const firstName = user.name.split(" ")[0];
+    const showBell =
+    location.pathname === "/dashboard" ||
+    location.pathname === "/committee/dashboard";
 
   function handleLogout() {
     setShowLogout(false);
@@ -110,7 +114,8 @@ export default function Layout({ role = "ohrm" }) {
           ) : (
             <span>{title}</span>
           )}
-          <div className="topbar-user">
+                   <div className="topbar-user">
+            {showBell && <NotificationBell key={role} role={role} />}
             <span>{user.name}</span>
             <Avatar name={user.name} size="sm" />
           </div>
