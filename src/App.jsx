@@ -3,6 +3,7 @@ import Layout from "./components/Layout.jsx";
 import Login from "./pages/Login.jsx";
 import Profile from "./pages/Profile.jsx";
 import Placeholder from "./pages/Placeholder.jsx";
+import ApplicantDashboard from "./pages/ApplicantDashboard.jsx";
 
 export default function App() {
   return (
@@ -28,6 +29,15 @@ export default function App() {
         <Route path="/committee/ranking" element={<Placeholder name="Ranking" />} />
         <Route path="/committee/ai-assistant" element={<Placeholder name="AI Assistant" />} />
         <Route path="/committee/profile" element={<Profile />} />
+      </Route>
+
+      {/* Applicant portal */}
+      <Route element={<Layout key="applicant" role="applicant" />}>
+        <Route path="/applicant/dashboard" element={<ApplicantDashboard />} />
+        <Route path="/applicant/application" element={<Placeholder name="Application" />} />
+        <Route path="/applicant/notification" element={<Placeholder name="Notification" />} />
+        <Route path="/applicant/history" element={<Placeholder name="History" />} />
+        <Route path="/applicant/profile" element={<Profile />} />
       </Route>
     </Routes>
   );
