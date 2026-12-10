@@ -17,8 +17,11 @@ export default function Login() {
     setError("");
         // Pansamantala: ang email na nagsisimula sa "committee" ay papasok sa Committee portal.
     // Ang backend ang magpapasya ng role kapag meron na.
-    if (email.trim().toLowerCase().startsWith("committee")) {
+       const start = email.trim().toLowerCase();
+    if (start.startsWith("committee")) {
       navigate("/committee/dashboard");
+    } else if (start.startsWith("applicant")) {
+      navigate("/applicant/dashboard");
     } else {
       navigate("/dashboard");
     }

@@ -20,6 +20,13 @@ const menus = {
     { label: "AI Assistant", path: "/committee/ai-assistant" },
     { label: "Profile", path: "/committee/profile" },
   ],
+  applicant: [
+    { label: "Dashboard", path: "/applicant/dashboard" },
+    { label: "Application", path: "/applicant/application" },
+    { label: "Notification", path: "/applicant/notification" },
+    { label: "History", path: "/applicant/history" },
+    { label: "Profile", path: "/applicant/profile" },
+  ],
 };
 
 // Sample data muna. Galing sa login at backend ang totoong data mamaya.
@@ -36,10 +43,17 @@ const sampleUsers = {
     position: "Professor I",
     unit: "PRAISE Committee",
   },
+  applicant: {
+    name: "Juan Juanito P. Dela",
+    email: "juanjuanito.dela@msunaawan.edu.ph",
+    position: "Instructor I",
+    unit: "College of Business and IT",
+  },
 };
 
 export default function Layout({ role = "ohrm" }) {
   const menu = menus[role];
+  const isApplicant = role === "applicant";
   const [showLogout, setShowLogout] = useState(false);
   const [user, setUser] = useState(sampleUsers[role]);
   const location = useLocation();
@@ -47,6 +61,8 @@ export default function Layout({ role = "ohrm" }) {
 
   const current = menu.find((item) => item.path === location.pathname);
   const title = current ? current.label : "e-PRS";
+  const onApplicantHome = isApplicant && location.pathname === "/applicant/dashboard";
+  const firstName = user.name.split(" ")[0];
 
   function handleLogout() {
     setShowLogout(false);
@@ -77,6 +93,7 @@ export default function Layout({ role = "ohrm" }) {
               {item.label}
             </NavLink>
           ))}
+          {isApplicant && <hr className="nav-divider" />}
           <button className="nav-btn" onClick={() => setShowLogout(true)}>
             Logout
           </button>
@@ -85,7 +102,14 @@ export default function Layout({ role = "ohrm" }) {
 
       <div className="main">
         <header className="topbar">
-          <span>{title}</span>
+          {onApplicantHome ? (
+            <div>
+              <div>Welcome, {firstName}!</div>
+              <div className="topbar-sub">Employee Performance Rewards System</div>
+            </div>
+          ) : (
+            <span>{title}</span>
+          )}
           <div className="topbar-user">
             <span>{user.name}</span>
             <Avatar name={user.name} size="sm" />
