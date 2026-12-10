@@ -1,20 +1,15 @@
-// Sample data muna. Galing sa backend ang totoong data mamaya.
+import { useNavigate } from "react-router-dom";
+import { latestApplications } from "../data/applicantData.js";
+
 const stats = [
   { label: "Pending", value: 5 },
   { label: "Received", value: 3 },
   { label: "Result", value: 0 },
 ];
 
-const latest = [
-  "Service Excellence Award",
-  "Outstanding Faculty Employee Award (Teaching) – without Designation",
-  "Outstanding Administrative Employee Award (Non-Teaching) – with Designation",
-  "Outstanding Administrative Employee Award (Non-Teaching) – without Designation",
-  "Gawad Chancellor Award for Excellence in Research",
-  "SINAG Award (University Scientist Award)",
-];
-
 export default function ApplicantDashboard() {
+  const navigate = useNavigate();
+
   return (
     <div>
       <div className="stat-grid">
@@ -28,11 +23,16 @@ export default function ApplicantDashboard() {
 
       <div className="list-card">
         <div className="list-head">My latest applications</div>
-        {latest.map((name) => (
-          <div key={name} className="list-row">
-            <span>{name}</span>
+        {latestApplications.map((app) => (
+          <button
+            key={app.id}
+            type="button"
+            className="list-row list-btn"
+            onClick={() => navigate(`/applicant/dashboard/${app.id}`)}
+          >
+            <span>{app.award}</span>
             <span className="chevron">›</span>
-          </div>
+          </button>
         ))}
       </div>
     </div>
