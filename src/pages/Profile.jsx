@@ -2,8 +2,6 @@ import { useState } from "react";
 import { useOutletContext } from "react-router-dom";
 import Avatar from "../components/Avatar.jsx";
 
-const EMAIL_RULE = /^[^\s@]+@msunaawan\.edu\.ph$/i;
-
 function ProfileField({
   label,
   name,
@@ -52,9 +50,6 @@ export default function Profile() {
 
   function validate() {
     const found = {};
-    if (!EMAIL_RULE.test(form.email.trim())) {
-      found.email = "Use your university email (@msunaawan.edu.ph).";
-    }
     if (!form.position.trim()) {
       found.position = "Position is required.";
     }
@@ -72,9 +67,9 @@ export default function Profile() {
     setErrors(found);
     if (Object.keys(found).length > 0) return;
 
+    // Hindi nagbabago ang email, kaya hindi ito isinasama sa pag-save.
     setUser({
       ...user,
-      email: form.email.trim(),
       position: form.position.trim(),
       unit: form.unit.trim(),
     });
@@ -103,15 +98,12 @@ export default function Profile() {
 
         {saved && <p className="saved-text">Profile saved.</p>}
 
-        <ProfileField
-          label="Email"
-          name="email"
-          value={editing ? form.email : user.email}
-          placeholder="Email"
-          error={errors.email}
-          readOnly={!editing}
-          onChange={handleChange}
-        />
+        {/* Display text lang ang email, dahil permanente ito */}
+        <div className="field">
+          <p className="field-label">Email</p>
+          <p className="field-static">{user.email}</p>
+        </div>
+
         <ProfileField
           label="Position"
           name="position"
