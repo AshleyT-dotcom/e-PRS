@@ -4,6 +4,11 @@ import Login from "./pages/Login.jsx";
 import Profile from "./pages/Profile.jsx";
 import Placeholder from "./pages/Placeholder.jsx";
 import ApplicantDashboard from "./pages/ApplicantDashboard.jsx";
+import Application from "./pages/Application.jsx";
+import ApplicationForm from "./pages/ApplicationForm.jsx";
+import ApplicationDetails from "./pages/ApplicationDetails.jsx";
+import Notification from "./pages/Notification.jsx";
+import History from "./pages/History.jsx";
 
 export default function App() {
   return (
@@ -34,9 +39,12 @@ export default function App() {
       {/* Applicant portal */}
       <Route element={<Layout key="applicant" role="applicant" />}>
         <Route path="/applicant/dashboard" element={<ApplicantDashboard />} />
-        <Route path="/applicant/application" element={<Placeholder name="Application" />} />
-        <Route path="/applicant/notification" element={<Placeholder name="Notification" />} />
-        <Route path="/applicant/history" element={<Placeholder name="History" />} />
+        <Route path="/applicant/dashboard/:id" element={<ApplicationDetails />} />
+        <Route path="/applicant/application" element={<Application />} />
+        <Route path="/applicant/application/:slug" element={<ApplicationForm />} />
+        <Route path="/applicant/notification" element={<Notification />} />
+        <Route path="/applicant/history" element={<History />} />
+        <Route path="/applicant/history/:id" element={<ApplicationDetails />} />
         <Route path="/applicant/profile" element={<Profile />} />
       </Route>
     </Routes>

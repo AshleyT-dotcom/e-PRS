@@ -60,7 +60,11 @@ export default function Layout({ role = "ohrm" }) {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const current = menu.find((item) => item.path === location.pathname);
+    const current = menu.find(
+    (item) =>
+      location.pathname === item.path ||
+      location.pathname.startsWith(item.path + "/")
+  );
   const title = current ? current.label : "e-PRS";
   const onApplicantHome = isApplicant && location.pathname === "/applicant/dashboard";
   const firstName = user.name.split(" ")[0];
