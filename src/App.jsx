@@ -3,12 +3,17 @@ import Layout from "./components/Layout.jsx";
 import Login from "./pages/Login.jsx";
 import Profile from "./pages/Profile.jsx";
 import Placeholder from "./pages/Placeholder.jsx";
+import AiAssistant from "./pages/AiAssistant.jsx";
 import ApplicantDashboard from "./pages/ApplicantDashboard.jsx";
 import Application from "./pages/Application.jsx";
 import ApplicationForm from "./pages/ApplicationForm.jsx";
 import ApplicationDetails from "./pages/ApplicationDetails.jsx";
 import Notification from "./pages/Notification.jsx";
 import History from "./pages/History.jsx";
+import CommitteeDashboard from "./pages/CommitteeDashboard.jsx";
+import ForEvaluation from "./pages/ForEvaluation.jsx";
+import EvaluateApplicant from "./pages/EvaluateApplicant.jsx";
+import CommitteeRanking from "./pages/CommitteeRanking.jsx";
 
 export default function App() {
   return (
@@ -23,16 +28,17 @@ export default function App() {
         <Route path="/without-requirements" element={<Placeholder name="Without Requirements" />} />
         <Route path="/ranking" element={<Placeholder name="Ranking" />} />
         <Route path="/archive" element={<Placeholder name="Archive" />} />
-        <Route path="/ai-assistant" element={<Placeholder name="AI Assistant" />} />
+        <Route path="/ai-assistant" element={<AiAssistant />} />
         <Route path="/profile" element={<Profile />} />
       </Route>
 
       {/* Committee portal */}
       <Route element={<Layout key="committee" role="committee" />}>
-        <Route path="/committee/dashboard" element={<Placeholder name="Dashboard" />} />
-        <Route path="/committee/for-evaluation" element={<Placeholder name="For Evaluation" />} />
-        <Route path="/committee/ranking" element={<Placeholder name="Ranking" />} />
-        <Route path="/committee/ai-assistant" element={<Placeholder name="AI Assistant" />} />
+        <Route path="/committee/dashboard" element={<CommitteeDashboard />} />
+        <Route path="/committee/for-evaluation" element={<ForEvaluation />} />
+        <Route path="/committee/for-evaluation/:id" element={<EvaluateApplicant />} />
+        <Route path="/committee/ranking" element={<CommitteeRanking />} />
+        <Route path="/committee/ai-assistant" element={<AiAssistant />} />
         <Route path="/committee/profile" element={<Profile />} />
       </Route>
 
