@@ -2,7 +2,6 @@ import { Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout.jsx";
 import Login from "./pages/Login.jsx";
 import Profile from "./pages/Profile.jsx";
-import Placeholder from "./pages/Placeholder.jsx";
 import AiAssistant from "./pages/AiAssistant.jsx";
 import ApplicantDashboard from "./pages/ApplicantDashboard.jsx";
 import Application from "./pages/Application.jsx";
@@ -14,6 +13,13 @@ import CommitteeDashboard from "./pages/CommitteeDashboard.jsx";
 import ForEvaluation from "./pages/ForEvaluation.jsx";
 import EvaluateApplicant from "./pages/EvaluateApplicant.jsx";
 import CommitteeRanking from "./pages/CommitteeRanking.jsx";
+import OhrmDashboard from "./pages/OhrmDashboard.jsx";
+import OhrmApplication from "./pages/OhrmApplication.jsx";
+import ReviewApplicant from "./pages/ReviewApplicant.jsx";
+import WithRequirements from "./pages/WithRequirements.jsx";
+import WithoutRequirements from "./pages/WithoutRequirements.jsx";
+import OhrmRanking from "./pages/OhrmRanking.jsx";
+import OhrmArchive from "./pages/OhrmArchive.jsx";
 
 export default function App() {
   return (
@@ -22,12 +28,13 @@ export default function App() {
 
       {/* OHRM portal */}
       <Route element={<Layout key="ohrm" role="ohrm" />}>
-        <Route path="/dashboard" element={<Placeholder name="Dashboard" />} />
-        <Route path="/application" element={<Placeholder name="Application" />} />
-        <Route path="/with-requirements" element={<Placeholder name="With Requirements" />} />
-        <Route path="/without-requirements" element={<Placeholder name="Without Requirements" />} />
-        <Route path="/ranking" element={<Placeholder name="Ranking" />} />
-        <Route path="/archive" element={<Placeholder name="Archive" />} />
+        <Route path="/dashboard" element={<OhrmDashboard />} />
+        <Route path="/application" element={<OhrmApplication />} />
+        <Route path="/application/:id" element={<ReviewApplicant />} />
+        <Route path="/with-requirements" element={<WithRequirements />} />
+        <Route path="/without-requirements" element={<WithoutRequirements />} />
+        <Route path="/ranking" element={<OhrmRanking />} />
+        <Route path="/archive" element={<OhrmArchive />} />
         <Route path="/ai-assistant" element={<AiAssistant />} />
         <Route path="/profile" element={<Profile />} />
       </Route>
