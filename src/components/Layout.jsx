@@ -56,19 +56,22 @@ export default function Layout({ role = "ohrm" }) {
   const menu = menus[role];
   const isApplicant = role === "applicant";
   const [showLogout, setShowLogout] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [user, setUser] = useState(sampleUsers[role]);
   const location = useLocation();
   const navigate = useNavigate();
 
-    const current = menu.find(
+  const current = menu.find(
     (item) =>
       location.pathname === item.path ||
       location.pathname.startsWith(item.path + "/")
   );
   const title = current ? current.label : "e-PRS";
-  const onApplicantHome = isApplicant && location.pathname === "/applicant/dashboard";
+  const onApplicantHome =
+    isApplicant && location.pathname === "/applicant/dashboard";
   const firstName = user.name.split(" ")[0];
-    const showBell =
+  const isDetail = current && location.pathname !== current.path;
+  const showBell =
     location.pathname === "/dashboard" ||
     location.pathname === "/committee/dashboard";
 
@@ -79,7 +82,11 @@ export default function Layout({ role = "ohrm" }) {
 
   return (
     <div className="app">
-      <aside className="sidebar">
+      {menuOpen && (
+        <div className="sidebar-backdrop" onClick={() => setMenuOpen(false)} />
+      )}
+
+      <aside className={menuOpen ? "sidebar open" : "sidebar"}>
         <div className="sidebar-brand">
           <img
             src="/logo.png"
@@ -94,6 +101,7 @@ export default function Layout({ role = "ohrm" }) {
             <NavLink
               key={item.path}
               to={item.path}
+              onClick={() => setMenuOpen(false)}
               className={({ isActive }) =>
                 isActive ? "nav-btn active" : "nav-btn"
               }
@@ -102,23 +110,50 @@ export default function Layout({ role = "ohrm" }) {
             </NavLink>
           ))}
           {isApplicant && <hr className="nav-divider" />}
-          <button className="nav-btn" onClick={() => setShowLogout(true)}>
+          <button
+            className="nav-btn"
+            onClick={() => {
+              setMenuOpen(false);
+              setShowLogout(true);
+            }}
+          >
             Logout
           </button>
         </nav>
       </aside>
 
       <div className="main">
-        <header className="topbar">
-          {onApplicantHome ? (
-            <div>
-              <div>Welcome, {firstName}!</div>
-              <div className="topbar-sub">Employee Performance Rewards System</div>
-            </div>
-          ) : (
-            <span>{title}</span>
-          )}
-                   <div className="topbar-user">
+        <header className={onApplicantHome ? "topbar is-home" : "topbar"}>
+          <div className="topbar-left">
+            {isDetail ? (
+              <button
+                className="hamburger"
+                onClick={() => navigate(-1)}
+                aria-label="Go back"
+              >
+                ←
+              </button>
+            ) : (
+              <button
+                className="hamburger"
+                onClick={() => setMenuOpen(true)}
+                aria-label="Open menu"
+              >
+                ☰
+              </button>
+            )}
+            {onApplicantHome ? (
+              <div>
+                <div>Welcome, {firstName}!</div>
+                <div className="topbar-sub">
+                  Employee Performance Rewards System
+                </div>
+              </div>
+            ) : (
+              <span>{title}</span>
+            )}
+          </div>
+          <div className="topbar-user">
             {showBell && <NotificationBell key={role} role={role} />}
             <span>{user.name}</span>
             <Avatar name={user.name} size="sm" />
