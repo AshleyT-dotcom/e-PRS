@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { findUser, ROLE_HOME } from "../data/users";
+import { log } from "../utils/log";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -8,26 +10,23 @@ export default function Login() {
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
-  function handleSubmit(e) {
+   function handleSubmit(e) {
     e.preventDefault();
-    // Pansamantala lang ito. Totoong login ang ilalagay natin kapag may backend na.
-    if (!email.trim() || !password.trim()) {
+    const user = findUser(email, password);
+    if (!user) {
       setError("Wrong username or password.");
+      log("Login blocked", email);
       return;
     }
     setError("");
-    // Pansamantala: ang email na nagsisimula sa "committee" ay papasok sa Committee portal.
-    // Ang backend ang magpapasya ng role kapag meron na.
-    const start = email.trim().toLowerCase();
-    if (start.startsWith("committee")) {
-      navigate("/committee/dashboard");
-    } else if (start.startsWith("applicant")) {
-      navigate("/applicant/dashboard");
-    } else {
-      navigate("/dashboard");
-    }
+    log("Login success", user.email);
+    localStorage.setItem(
+      "eprs_user",
+      JSON.stringify({ email: user.email, role: user.role, name: user.name })
+    );
+    navigate(ROLE_HOME[user.role]);
   }
-
+  
   return (
     <div className="login-page">
       <form className="login-card" onSubmit={handleSubmit}>

@@ -30,7 +30,7 @@ const menus = {
   ],
 };
 
-// Sample data muna. Galing sa login at backend ang totoong data mamaya.
+
 const sampleUsers = {
   ohrm: {
     name: "John E. Leroto",
@@ -77,6 +77,7 @@ export default function Layout({ role = "ohrm" }) {
 
   function handleLogout() {
     setShowLogout(false);
+    localStorage.removeItem("eprs_user");
     navigate("/");
   }
 
