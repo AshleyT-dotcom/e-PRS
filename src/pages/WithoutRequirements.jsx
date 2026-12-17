@@ -13,6 +13,7 @@ import {
 const empty = { name: "", years: "", position: "" };
 
 export default function WithoutRequirements() {
+  const [mode, setMode] = useState("view");
   const [award, setAward] = useState("Loyalty Award");
   const [, refresh] = useState(0);
   const [toast, setToast] = useToast();
@@ -21,15 +22,23 @@ export default function WithoutRequirements() {
   const [editId, setEditId] = useState(null);
   const [draft, setDraft] = useState(empty);
   const [draftError, setDraftError] = useState("");
-  const [confirm, setConfirm] = useState(false);
 
   const year = String(new Date().getFullYear());
   const isLoyalty = award === "Loyalty Award";
   const list = recipientsOf(award);
-  const columns = isLoyalty ? 5 : 4;
+  const viewColumns = isLoyalty ? 4 : 3;
+  const editColumns = isLoyalty ? 5 : 4;
 
   function bump() {
     refresh((n) => n + 1);
+  }
+
+  function resetForms() {
+    setForm(empty);
+    setFormError("");
+    setEditId(null);
+    setDraft(empty);
+    setDraftError("");
   }
 
   function check(values) {
@@ -42,10 +51,17 @@ export default function WithoutRequirements() {
 
   function pickAward(name) {
     setAward(name);
-    setForm(empty);
-    setFormError("");
-    setEditId(null);
-    setDraftError("");
+    resetForms();
+  }
+
+  function openEdit() {
+    resetForms();
+    setMode("edit");
+  }
+
+  function goBack() {
+    resetForms();
+    setMode("view");
   }
 
   function handleAdd() {
@@ -94,20 +110,180 @@ export default function WithoutRequirements() {
 
   function handleSend() {
     sendToArchive(award, year);
-    setConfirm(false);
-    setEditId(null);
+    resetForms();
+    setMode("view");
     setToast("Sent to Archive.");
     bump();
   }
 
+  // ---------- Screen 2: Edit ----------
+  if (mode === "edit") {
+    return (
+      <div>
+        <Toast message={toast} />
+
+        <button type="button" className="btn-outline btn-back" onClick={goBack}>
+          ← Back
+        </button>
+
+        <div className="without-head">
+          <h3 className="panel-title big">{award}</h3>
+          <button
+            type="button"
+            className="btn-gold"
+            disabled={list.length === 0}
+            onClick={handleSend}
+          >
+            Send to Archive
+          </button>
+        </div>
+
+        <div className="table-card tall">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th className="ctr">No.</th>
+                <th>Name</th>
+                {isLoyalty && <th className="ctr">Years of Service</th>}
+                <th>Position</th>
+                <th className="ctr">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {list.length === 0 && (
+                <tr>
+                  <td colSpan={editColumns} className="empty-cell">
+                    No recipients yet. Add the first one below.
+                  </td>
+                </tr>
+              )}
+
+              {list.map((r, i) =>
+                editId === r.id ? (
+                  <tr key={r.id}>
+                    <td className="ctr">{i + 1}</td>
+                    <td>
+                      <input
+                        className="text-input"
+                        value={draft.name}
+                        onChange={(e) => setDraft({ ...draft, name: e.target.value })}
+                      />
+                    </td>
+                    {isLoyalty && (
+                      <td>
+                        <input
+                          className="text-input center"
+                          inputMode="numeric"
+                          value={draft.years}
+                          onChange={(e) => setDraft({ ...draft, years: e.target.value })}
+                        />
+                      </td>
+                    )}
+                    <td>
+                      <input
+                        className="text-input"
+                        value={draft.position}
+                        onChange={(e) => setDraft({ ...draft, position: e.target.value })}
+                      />
+                    </td>
+                    <td className="ctr">
+                      <button type="button" className="btn-gold-xs" onClick={saveEdit}>
+                        Save
+                      </button>{" "}
+                      <button
+                        type="button"
+                        className="btn-outline btn-xs"
+                        onClick={() => setEditId(null)}
+                      >
+                        Cancel
+                      </button>
+                    </td>
+                  </tr>
+                ) : (
+                  <tr key={r.id}>
+                    <td className="ctr">{i + 1}</td>
+                    <td>{r.name}</td>
+                    {isLoyalty && <td className="ctr">{r.years}</td>}
+                    <td>{r.position}</td>
+                    <td className="ctr">
+                      <button
+                        type="button"
+                        className="btn-outline btn-xs"
+                        onClick={() => startEdit(r)}
+                      >
+                        Edit
+                      </button>{" "}
+                      <button
+                        type="button"
+                        className="btn-outline btn-xs"
+                        onClick={() => handleDelete(r.id)}
+                      >
+                        Delete
+                      </button>
+                    </td>
+                  </tr>
+                )
+              )}
+
+              <tr className="add-row">
+                <td className="ctr">
+                  <input
+                    className="text-input center"
+                    value={list.length + 1}
+                    readOnly
+                    aria-label="Number"
+                  />
+                </td>
+                <td>
+                  <input
+                    className="text-input"
+                    placeholder="Name"
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  />
+                </td>
+                {isLoyalty && (
+                  <td>
+                    <input
+                      className="text-input center"
+                      inputMode="numeric"
+                      placeholder="Years of Service"
+                      value={form.years}
+                      onChange={(e) => setForm({ ...form, years: e.target.value })}
+                    />
+                  </td>
+                )}
+                <td>
+                  <input
+                    className="text-input"
+                    placeholder="Position"
+                    value={form.position}
+                    onChange={(e) => setForm({ ...form, position: e.target.value })}
+                  />
+                </td>
+                <td className="ctr">
+                  <button type="button" className="btn-gold-xs" onClick={handleAdd}>
+                    + Add
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          {formError && <p className="form-error">{formError}</p>}
+          {draftError && editId !== null && <p className="form-error">{draftError}</p>}
+        </div>
+      </div>
+    );
+  }
+
+  // ---------- Screen 1 at 3: View ----------
   return (
     <div>
       <Toast message={toast} />
 
-      <div className="info-bar">Click Send to Archive when you are done with an award.</div>
-
       <div className="req-layout">
-        <div className="award-list">
+        <div className="award-list plain">
           {withoutSingles.map((name) => (
             <button
               key={name}
@@ -118,9 +294,11 @@ export default function WithoutRequirements() {
               {name}
             </button>
           ))}
+
           <div className="group-head">
             Chancellor Citation Awards ({chancellorAwards.length})
           </div>
+
           {chancellorAwards.map((name) => (
             <button
               key={name}
@@ -133,165 +311,45 @@ export default function WithoutRequirements() {
           ))}
         </div>
 
-        <div>
+        <div className="table-card">
           <div className="without-head">
-            <h3 className="panel-title big">{award}</h3>
-            <button
-              type="button"
-              className="btn-gold"
-              disabled={list.length === 0}
-              onClick={() => setConfirm(true)}
-            >
-              Send to Archive
+            <h3 className="panel-title big">
+              {award} · Recipients {year}
+            </h3>
+            <button type="button" className="btn-gold" onClick={openEdit}>
+              Edit
             </button>
           </div>
 
-          <div className="table-card">
-            <table className="data-table">
-              <thead>
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th className="ctr">No.</th>
+                <th>Name</th>
+                {isLoyalty && <th className="ctr">Years of Service</th>}
+                <th>Position</th>
+              </tr>
+            </thead>
+            <tbody>
+              {list.length === 0 && (
                 <tr>
-                  <th className="ctr">No.</th>
-                  <th>Name</th>
-                  {isLoyalty && <th className="ctr">Years of Service</th>}
-                  <th>Position</th>
-                  <th className="ctr">Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                {list.length === 0 && (
-                  <tr>
-                    <td colSpan={columns} className="empty-cell">
-                      No recipients yet. Add the first one below.
-                    </td>
-                  </tr>
-                )}
-
-                {list.map((r, i) =>
-                  editId === r.id ? (
-                    <tr key={r.id}>
-                      <td className="ctr">{i + 1}</td>
-                      <td>
-                        <input
-                          className="text-input"
-                          value={draft.name}
-                          onChange={(e) => setDraft({ ...draft, name: e.target.value })}
-                        />
-                      </td>
-                      {isLoyalty && (
-                        <td>
-                          <input
-                            className="text-input center"
-                            inputMode="numeric"
-                            value={draft.years}
-                            onChange={(e) => setDraft({ ...draft, years: e.target.value })}
-                          />
-                        </td>
-                      )}
-                      <td>
-                        <input
-                          className="text-input"
-                          value={draft.position}
-                          onChange={(e) => setDraft({ ...draft, position: e.target.value })}
-                        />
-                      </td>
-                      <td className="ctr">
-                        <button type="button" className="btn-gold-xs" onClick={saveEdit}>
-                          Save
-                        </button>{" "}
-                        <button
-                          type="button"
-                          className="btn-outline btn-xs"
-                          onClick={() => setEditId(null)}
-                        >
-                          Cancel
-                        </button>
-                      </td>
-                    </tr>
-                  ) : (
-                    <tr key={r.id}>
-                      <td className="ctr">{i + 1}</td>
-                      <td>{r.name}</td>
-                      {isLoyalty && <td className="ctr">{r.years}</td>}
-                      <td>{r.position}</td>
-                      <td className="ctr">
-                        <button type="button" className="btn-outline btn-xs" onClick={() => startEdit(r)}>
-                          Edit
-                        </button>{" "}
-                        <button type="button" className="btn-outline btn-xs" onClick={() => handleDelete(r.id)}>
-                          Delete
-                        </button>
-                      </td>
-                    </tr>
-                  )
-                )}
-
-                <tr className="add-row">
-                  <td className="ctr">
-                    <input className="text-input center" value={list.length + 1} readOnly aria-label="Number" />
-                  </td>
-                  <td>
-                    <input
-                      className="text-input"
-                      placeholder="Name"
-                      value={form.name}
-                      onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    />
-                  </td>
-                  {isLoyalty && (
-                    <td>
-                      <input
-                        className="text-input center"
-                        inputMode="numeric"
-                        placeholder="Years of Service"
-                        value={form.years}
-                        onChange={(e) => setForm({ ...form, years: e.target.value })}
-                      />
-                    </td>
-                  )}
-                  <td>
-                    <input
-                      className="text-input"
-                      placeholder="Position"
-                      value={form.position}
-                      onChange={(e) => setForm({ ...form, position: e.target.value })}
-                    />
-                  </td>
-                  <td className="ctr">
-                    <button type="button" className="btn-gold-xs" onClick={handleAdd}>
-                      + Add
-                    </button>
+                  <td colSpan={viewColumns} className="empty-cell">
+                    No recipients yet. Click Edit to add.
                   </td>
                 </tr>
-              </tbody>
-            </table>
-
-            {formError && <p className="form-error">{formError}</p>}
-            {draftError && editId !== null && <p className="form-error">{draftError}</p>}
-          </div>
+              )}
+              {list.map((r, i) => (
+                <tr key={r.id}>
+                  <td className="ctr">{i + 1}</td>
+                  <td>{r.name}</td>
+                  {isLoyalty && <td className="ctr">{r.years}</td>}
+                  <td>{r.position}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
-
-      {confirm && (
-        <div className="overlay">
-          <div className="modal">
-            <div className="modal-icon info">?</div>
-            <h3>Send to Archive?</h3>
-            <p>
-              {award} · {list.length} {list.length === 1 ? "recipient" : "recipients"} · {year}
-              <br />
-              It will show in Archive · Without Requirements.
-            </p>
-            <div className="modal-actions">
-              <button className="btn-outline" onClick={() => setConfirm(false)}>
-                Cancel
-              </button>
-              <button className="btn-gold" onClick={handleSend}>
-                Send to Archive
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

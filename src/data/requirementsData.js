@@ -84,10 +84,10 @@ export const withoutSingles = [
 let nextRecipientId = 100;
 
 export const withoutRecipients = {
-  "Loyalty Award": [
+    "Loyalty Award": [
     { id: 1, name: "M. L. Santos", years: "10", position: "Administrative Aide I" },
-    { id: 2, name: "J. P. Reyes", years: "5", position: "Associate Professor V" },
-    { id: 3, name: "A. R. Cruz", years: "15", position: "Master Teacher II" },
+    { id: 2, name: "J. P. Reyes", years: "15", position: "Associate Professor V" },
+    { id: 3, name: "A. R. Cruz", years: "20", position: "Master Teacher II" },
   ],
 };
 
@@ -114,6 +114,13 @@ export const archiveWithout = [];
 
 export function sendToArchive(award, year) {
   const list = recipientsOf(award);
+
+  for (let i = archiveWithout.length - 1; i >= 0; i--) {
+    if (archiveWithout[i].award === award && archiveWithout[i].year === year) {
+      archiveWithout.splice(i, 1);
+    }
+  }
+
   list.forEach((r) =>
     archiveWithout.push({
       award,
@@ -123,7 +130,6 @@ export function sendToArchive(award, year) {
       year,
     })
   );
-  withoutRecipients[award] = [];
   return list.length;
 }
 

@@ -2151,3 +2151,23 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
   color: #666;
   font-size: 13px;
 }
+
+/* ---------- WITHOUT REQUIREMENTS: listahan sa kaliwa ---------- */
+.award-list.plain {
+  gap: 4px;
+}
+.award-list.plain .award-btn {
+  background: transparent;
+  border-color: transparent;
+}
+.award-list.plain .award-btn:hover {
+  background: #f3f5fb;
+}
+.award-list.plain .award-btn.on {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #fff;
+}
+.award-list.plain .award-btn.child {
+  font-size: 11px;
+}
