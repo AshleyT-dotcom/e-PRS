@@ -1378,10 +1378,7 @@ body {
   color: #777;
 }
 
-/* ============================================================
-   RESPONSIVE ADDITIONS (hamburger, mobile design, login, eye)
-   Keep everything below at the very bottom of this file.
-   ============================================================ */
+
 
 /* Hamburger (hidden on desktop) */
 .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
@@ -1468,7 +1465,7 @@ body {
   .modal { padding: 20px; }
 }
 
-/* ---------- MOBILE: matches the Figma "Mobile" design ---------- */
+
 @media (max-width: 768px) {
   .topbar { padding: 12px 14px; gap: 10px; }
   .topbar-left { flex: 1; gap: 10px; }
@@ -1534,7 +1531,7 @@ body {
   .content { padding: 14px; }
 }
 
-/* ---------- MOBILE LOGIN: smaller sizes only (no color changes) ---------- */
+
 @media (max-width: 768px) {
   .login-page {
     align-items: flex-start;
@@ -1566,8 +1563,6 @@ body {
   }
 }
 
-/* ---------- PASSWORD EYE BUTTON (inside the password box) ---------- */
-/* Keep this block LAST so it wins over the input padding above. */
 .field .password-wrap {
   position: relative;
 }
@@ -1646,3 +1641,533 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .card { overflow-x: auto; }
 .dash-grid > .card, .dash-grid .data-table { min-width: 0; }
+
+.nav-btn.active {
+  color: #000;
+}
+
+/* ---------- TOAST ---------- */
+.toast {
+  position: fixed;
+  top: 76px;
+  right: 24px;
+  z-index: 60;
+  min-width: 220px;
+  padding: 12px 20px;
+  background: #1f9d55;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ---------- WITH / WITHOUT REQUIREMENTS ---------- */
+.req-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .req-layout {
+    grid-template-columns: 1fr;
+  }
+}
+.btn-add-award {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 14px;
+  background: #f5b800;
+  border: none;
+  border-radius: 10px;
+  color: #000;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn-add-award:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.award-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #e5e7f0;
+  border-radius: 12px;
+}
+.award-btn {
+  padding: 9px 12px;
+  text-align: left;
+  background: #fff;
+  border: 1px solid #dfe4f2;
+  border-radius: 8px;
+  color: #0f2e6e;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.award-btn:disabled {
+  cursor: default;
+}
+.award-btn.on {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #fff;
+  font-weight: 700;
+}
+.award-btn.child {
+  margin-left: 14px;
+}
+.group-head {
+  padding: 8px 12px;
+  background: #eef0f6;
+  border-radius: 8px;
+  color: #0f2e6e;
+  font-size: 12px;
+  font-weight: 700;
+}
+.info-bar {
+  margin-bottom: 16px;
+  padding: 14px 18px;
+  background: #eaf0ff;
+  border: 1px solid #c9d6f7;
+  border-radius: 10px;
+  color: #0f2e6e;
+  font-size: 13px;
+  font-weight: 700;
+}
+.panel-card {
+  margin-bottom: 16px;
+  padding: 14px 18px;
+  background: #fff;
+  border: 1px solid #e5e7f0;
+  border-radius: 12px;
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.panel-title {
+  margin-bottom: 8px;
+  color: #0f2e6e;
+  font-size: 13px;
+  font-weight: 700;
+}
+.panel-head .panel-title {
+  margin-bottom: 0;
+}
+.panel-title.big {
+  margin-bottom: 0;
+  font-size: 14px;
+}
+.btn-gold-xs {
+  padding: 4px 14px;
+  background: #f5b800;
+  border: none;
+  border-radius: 6px;
+  color: #000;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn-blue-xs {
+  padding: 8px 14px;
+  background: #1d4ed8;
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.doc-list {
+  list-style: none;
+}
+.doc-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 0;
+  font-size: 13px;
+}
+.add-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 340px;
+  margin-top: 8px;
+}
+.text-input {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 12px;
+  background: #fff;
+  border: 1px solid #dfe4f2;
+  border-radius: 8px;
+  color: #1a1a1a;
+  font-size: 13px;
+  font-family: inherit;
+}
+.text-input.error {
+  background: #fff1f1;
+  border-color: #e53935;
+}
+.text-input.center {
+  text-align: center;
+}
+.form-error {
+  margin-top: 8px;
+  color: #e53935;
+  font-size: 12px;
+}
+.inline-error {
+  color: #e53935;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.banner-err {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  background: #fde8e8;
+  border: 1px solid #f3b4b4;
+  border-radius: 10px;
+  color: #b91c1c;
+  font-size: 12px;
+}
+.err-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #c62828;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+.weight-input {
+  width: 64px;
+  padding: 6px 8px;
+  border: 1px solid #dfe4f2;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 13px;
+  font-family: inherit;
+}
+.weight-input.error {
+  border-color: #e53935;
+}
+.total-bad {
+  color: #c62828;
+  font-weight: 700;
+}
+.total-good {
+  color: #15803d;
+  font-weight: 700;
+}
+.action-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 8px;
+}
+.btn-outline-blue {
+  padding: 10px 24px;
+  background: #fff;
+  border: 1px solid #1d4ed8;
+  border-radius: 8px;
+  color: #1d4ed8;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn-outline-blue:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* add award */
+.form-card {
+  margin-bottom: 16px;
+  padding: 16px 20px;
+  background: #fff;
+  border: 1px solid #e5e7f0;
+  border-radius: 12px;
+}
+.name-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.name-row .text-input {
+  max-width: 620px;
+}
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+@media (max-width: 900px) {
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+}
+.hint {
+  margin: 2px 0 10px;
+  color: #666;
+  font-size: 11px;
+}
+.row-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.crit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 70px 16px 76px;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.crit-grid.head {
+  padding: 8px 0 8px 12px;
+  background: #1d4ed8;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+.total-line {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #eceef6;
+  font-size: 13px;
+  font-weight: 700;
+}
+.btn-save-award {
+  padding: 12px 34px;
+  background: #f5b800;
+  border: none;
+  border-radius: 8px;
+  color: #000;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn-save-award:disabled {
+  background: #e3e6ee;
+  color: #9aa3b8;
+  cursor: not-allowed;
+}
+
+/* without requirements table */
+.without-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.ctr {
+  text-align: center !important;
+}
+.empty-cell {
+  padding: 28px 16px;
+  text-align: center;
+  color: #666;
+}
+.add-row td {
+  border-bottom: none;
+}
+
+/* kung wala pa ang mga ito mula sa mga nauna */
+.table-card {
+  padding: 18px 20px;
+  background: #fff;
+  border: 1px solid #e5e7f0;
+  border-radius: 12px;
+  overflow-x: auto;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.data-table th {
+  padding: 10px 14px;
+  background: #1d4ed8;
+  color: #fff;
+  text-align: left;
+  font-weight: 700;
+}
+.data-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #eceef6;
+  vertical-align: middle;
+}
+.btn-xs {
+  padding: 6px 16px;
+  font-size: 12px;
+}
+.btn-back {
+  margin-bottom: 16px;
+  padding: 8px 18px;
+  font-size: 13px;
+}
+.modal-icon {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #e53935;
+  border-radius: 50%;
+  color: #e53935;
+  font-size: 22px;
+  font-weight: 700;
+}
+.modal-icon.info {
+  border-color: #1d4ed8;
+  color: #1d4ed8;
+}
+
+/* ---------- WITHOUT REQUIREMENTS (buong lapad) ---------- */
+.without-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.award-title-select {
+  max-width: 70%;
+  padding: 4px 0;
+  background: transparent;
+  border: none;
+  color: #0f2e6e;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.table-card.tall {
+  min-height: 520px;
+}
+
+/* ---------- RANKING (OHRM) ---------- */
+.btn-soft {
+  padding: 10px 28px;
+  background: #dce6fb;
+  border: none;
+  border-radius: 8px;
+  color: #0f2e6e;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: default;
+  font-family: inherit;
+}
+.btn-grey {
+  padding: 10px 28px;
+  background: #e3e6ee;
+  border: none;
+  border-radius: 8px;
+  color: #9aa3b8;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: not-allowed;
+  font-family: inherit;
+}
+.rank-select {
+  max-width: 340px;
+  padding: 9px 12px;
+  background: #fff;
+  border: 1px solid #dfe4f2;
+  border-radius: 8px;
+  color: #0f2e6e;
+  font-size: 12px;
+  font-family: inherit;
+}
+
+/* kung wala pa ang mga ito mula sa mga nauna */
+.rank-title {
+  margin-bottom: 12px;
+  color: #0f2e6e;
+  font-size: 16px;
+  font-weight: 700;
+}
+.rank-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.rank-banner {
+  flex: 1;
+}
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: fit-content;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.banner-ok {
+  background: #1f9d55;
+  border: 1px solid #1f9d55;
+  color: #fff;
+}
+.submit-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.empty-box {
+  padding: 36px 16px;
+  text-align: center;
+  color: #666;
+  font-size: 13px;
+}
+
+/* ---------- WITHOUT REQUIREMENTS: listahan sa kaliwa ---------- */
+.award-list.plain {
+  gap: 4px;
+}
+.award-list.plain .award-btn {
+  background: transparent;
+  border-color: transparent;
+}
+.award-list.plain .award-btn:hover {
+  background: #f3f5fb;
+}
+.award-list.plain .award-btn.on {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #fff;
+}
+.award-list.plain .award-btn.child {
+  font-size: 11px;
+}
