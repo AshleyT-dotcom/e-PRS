@@ -18,11 +18,12 @@ import CommitteeRanking from "./pages/CommitteeRanking.jsx";
 import OhrmDashboard from "./pages/OhrmDashboard.jsx";
 import OhrmApplication from "./pages/OhrmApplication.jsx";
 import ReviewApplicant from "./pages/ReviewApplicant.jsx";
-import WithRequirements from "./pages/WithRequirements.jsx";
-import WithoutRequirements from "./pages/WithoutRequirements.jsx";
-import OhrmRanking from "./pages/OhrmRanking.jsx";
 import OhrmArchive from "./pages/OhrmArchive.jsx";
 import { log } from "./utils/log";
+import WithRequirements from "./pages/WithRequirements.jsx";
+import AddAward from "./pages/AddAward.jsx";
+import WithoutRequirements from "./pages/WithoutRequirements.jsx";
+import OhrmRanking from "./pages/OhrmRanking.jsx";
 
 function RouteLogger() {
   const location = useLocation();
@@ -45,9 +46,10 @@ export default function App() {
             <Route path="/dashboard" element={<OhrmDashboard />} />
             <Route path="/application" element={<OhrmApplication />} />
             <Route path="/application/:id" element={<ReviewApplicant />} />
-            <Route path="/with-requirements" element={<WithRequirements />} />
+           <Route path="/with-requirements" element={<WithRequirements />} />
+            <Route path="/with-requirements/new" element={<AddAward />} />
             <Route path="/without-requirements" element={<WithoutRequirements />} />
-            <Route path="/ranking" element={<OhrmRanking />} />
+           <Route path="/ranking" element={<OhrmRanking />} />
             <Route path="/archive" element={<OhrmArchive />} />
             <Route path="/ai-assistant" element={<AiAssistant />} />
             <Route path="/profile" element={<Profile />} />
